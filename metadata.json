@@ -1,0 +1,6 @@
+{
+  "name": "Crypto Exchange (C++)",
+  "description": "A production-inspired Crypto Exchange built in Modern C++17 demonstrating exchange architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
