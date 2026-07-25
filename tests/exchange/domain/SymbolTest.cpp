@@ -1,25 +1,23 @@
 #include "exchange/domain/Types.hpp"
-#include <cassert>
-#include <iostream>
+#include "exchange/tests/TestRegistry.hpp"
 
 using namespace exchange::domain;
 
-void test_symbol() {
-    std::cout << "  [TEST] Symbol structure...\n";
-    
-    // Test basic symbol initialization
+TEST(SymbolTest, BasicInitialization) {
     constexpr Symbol btc_usd("BTCUSD");
-    static_assert(btc_usd.view() == "BTCUSD", "Symbol view mismatch");
-    
-    // Test truncation behavior (maximum 8 chars)
-    constexpr Symbol long_sym("1234567890");
-    static_assert(long_sym.view() == "12345678", "Symbol truncation failed");
+    EXPECT_EQ(btc_usd.view(), "BTCUSD");
+}
 
-    // Test equality and spaceship operator
+TEST(SymbolTest, TruncationBehavior) {
+    constexpr Symbol long_sym("1234567890");
+    EXPECT_EQ(long_sym.view(), "12345678");
+}
+
+TEST(SymbolTest, EqualityOperator) {
     constexpr Symbol a("ETHUSD");
     constexpr Symbol b("ETHUSD");
-    static_assert(a == b, "Symbol equality failed");
+    EXPECT_TRUE(a == b);
     
     constexpr Symbol c("SOLUSD");
-    static_assert(a != c, "Symbol inequality failed");
+    EXPECT_TRUE(a != c);
 }

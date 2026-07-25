@@ -15,7 +15,7 @@ public:
     void on_event(const ExchangeEvent& ev) {
         if (ev.type == EventType::Trade) {
             std::cout << "[WS BROADCAST] Publishing Trade Update -> " 
-                      << ev.trade.symbol.to_string() << " @ " << ev.trade.price << "\n";
+                      << ev.trade.symbol.view() << " @ " << ev.trade.price << "\n";
         }
     }
 };

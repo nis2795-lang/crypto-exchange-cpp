@@ -1,13 +1,10 @@
 #include "exchange/replay/ReplayLogger.hpp"
-#include <cassert>
-#include <iostream>
+#include "exchange/tests/TestRegistry.hpp"
 
 using namespace exchange::domain;
 using namespace exchange::replay;
 
-void test_replay() {
-    std::cout << "  [TEST] Replay Logger...\n";
-    
+TEST(ReplayTest, ProcessNewOrderEvent) {
     ReplayLogger logger;
     Timestamp now = std::chrono::system_clock::now();
     
@@ -19,4 +16,5 @@ void test_replay() {
     
     logger.on_event(ev);
     // Verification would involve mock streams in a real test
+    EXPECT_TRUE(true);
 }

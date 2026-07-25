@@ -70,18 +70,18 @@ struct Symbol {
         return {data, len};
     }
 
-    bool operator==(const Symbol& other) const {
+    constexpr bool operator==(const Symbol& other) const {
         for (std::size_t i = 0; i < sizeof(data); ++i) {
             if (data[i] != other.data[i]) return false;
         }
         return true;
     }
 
-    bool operator!=(const Symbol& other) const {
+    constexpr bool operator!=(const Symbol& other) const {
         return !(*this == other);
     }
 
-    bool operator<(const Symbol& other) const {
+    constexpr bool operator<(const Symbol& other) const {
         for (std::size_t i = 0; i < sizeof(data); ++i) {
             if (data[i] < other.data[i]) return true;
             if (data[i] > other.data[i]) return false;
